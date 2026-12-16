@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive flood, landslide, and potential evacuation-facility map for Hinundayan, Southern Leyte.">
+  <title>Hinundayan | Interactive Hazard & Evacuation WebGIS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">DISASTER RISK REDUCTION & MANAGEMENT</p>
+      <h1>Hinundayan Interactive Hazard & Evacuation WebGIS</h1>
+      <p class="subtitle">Flood and landslide indicators • Potential facilities • Community reference map</p>
+    </div>
+    <div class="header-tag">STUDY AREA: HINUNDAYAN, SOUTHERN LEYTE</div>
+  </header>
+
+  <main class="app-layout">
+    <aside class="sidebar" aria-label="Map information and controls">
+      <section class="panel">
+        <h2>Map layers</h2>
+        <p class="muted">Use the layer control on the map to switch basemaps and show or hide datasets.</p>
+        <div class="layer-note"><span class="swatch flood-high"></span> Flood indicator — High</div>
+        <div class="layer-note"><span class="swatch flood-low"></span> Flood indicator — Low</div>
+        <div class="layer-note"><span class="swatch slide-high"></span> Landslide indicator — High</div>
+        <div class="layer-note"><span class="swatch slide-moderate"></span> Landslide indicator — Moderate</div>
+        <div class="layer-note"><span class="swatch facility"></span> Potential evacuation facility</div>
+        <div class="layer-note"><span class="swatch proposed"></span> Proposed facility</div>
+        <div class="layer-note"><span class="swatch reference"></span> Map reference point</div>
+      </section>
+
+      <section class="panel">
+        <h2>Dataset summary</h2>
+        <div class="stats">
+          <div><strong id="total-count">—</strong><span>Mapped features</span></div>
+          <div><strong id="flood-count">—</strong><span>Flood points</span></div>
+          <div><strong id="landslide-count">—</strong><span>Landslide points</span></div>
+          <div><strong id="facility-count">—</strong><span>Facility candidates</span></div>
+        </div>
+        <p id="load-status" class="status" role="status">Loading spatial data…</p>
+      </section>
+
+      <section class="panel caution">
+        <h2>Important data limitation</h2>
+        <p>The supplied coordinates are displayed as point indicators, not mapped hazard polygons. Facility locations are candidates or proposed sites—not confirmed, inspected, or officially designated evacuation centers. Risk labels and suitability must be verified with MDRRMO/municipal records and authoritative hazard maps before operational use.</p>
+      </section>
+      <section class="panel">
+        <h2>How to use</h2>
+        <ul>
+          <li>Select a basemap and toggle datasets using the map control.</li>
+          <li>Select any point to view its attributes and coordinates.</li>
+          <li>Zoom in to inspect nearby barangay locations.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="map-panel" aria-label="Interactive map">
+      <div class="map-heading">
+        <div><h2>Spatial distribution</h2><p>Point-based indicators for screening and discussion</p></div>
+        <span class="north-label" aria-hidden="true">N ↑</span>
+      </div>
+      <div id="map" role="application" aria-label="Interactive Leaflet map of Hinundayan"></div>
+      <div class="map-footnote">Map reference marker uses Hinundayan Central School coordinates as a display reference only; it does not represent the Municipal Hall or an emergency command center.</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Academic WebGIS project • Leaflet.js • GeoJSON</span>
+    <span>For educational screening only — not for emergency dispatch or evacuation decisions.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
